@@ -1,13 +1,16 @@
 import { Routes, Route, Navigate } from 'react-router'
+import { lazy, Suspense } from 'react'
 import Home from './pages/Home'
-import AppPage from './pages/AppPage'
-import VoicePage from './pages/VoicePage'
-import AboutPage from './pages/AboutPage'
-import ContactPage from './pages/ContactPage'
-import CaseStudiesPage from './pages/CaseStudiesPage'
-import TermsPage from './pages/TermsPage'
-import PrivacyPage from './pages/PrivacyPage'
-import TrustPage from './pages/TrustPage'
+
+// Home ships in the main bundle; every other page loads on first visit.
+const AppPage = lazy(() => import('./pages/AppPage'))
+const VoicePage = lazy(() => import('./pages/VoicePage'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
+const ContactPage = lazy(() => import('./pages/ContactPage'))
+const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage'))
+const TermsPage = lazy(() => import('./pages/TermsPage'))
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
+const TrustPage = lazy(() => import('./pages/TrustPage'))
 import { CurrencyProvider } from './components/Currency'
 import Seo from './components/Seo'
 
@@ -15,6 +18,7 @@ export default function App() {
   return (
     <CurrencyProvider>
       <Seo />
+      <Suspense fallback={<div className="min-h-screen bg-black" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/one" element={<Navigate to="/apps/dxkey" replace />} />
@@ -39,6 +43,7 @@ export default function App() {
         <Route path="/apps/hello" element={<Navigate to="/apps/dxvoice" replace />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </CurrencyProvider>
   )
 }
