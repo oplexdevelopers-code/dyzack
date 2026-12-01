@@ -6,6 +6,15 @@ import { LEGAL_DOCS, productLegal } from './data/legal'
 
 export const SITE = 'https://dyzack.com'
 
+// schema.org BreadcrumbList; last item is the current page
+const breadcrumbs = (items: [string, string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [['Home', '/'] as [string, string], ...items].map(([name, path], i) => ({
+    '@type': 'ListItem', position: i + 1, name, item: SITE + path,
+  })),
+})
+
 export interface PageMeta {
   title: string
   description: string
@@ -109,10 +118,15 @@ for (const a of apps) {
     pages[`/apps/${a.id}/${doc}`] = {
       title: `${l.title} | Dyzack`,
       description: l.intro,
+      jsonLd: breadcrumbs([[a.name, `/apps/${a.id}`], [l.label, `/apps/${a.id}/${doc}`]]),
       keywords: `${l.title}, ${a.name} ${doc === 'terms' ? 'terms and conditions' : doc === 'privacy' ? 'privacy policy, UK GDPR' : 'data security, encryption, UK data hosting'}, Dyzack`,
       priority: 0.3,
     }
   }
 }
+
+pages['/terms'].jsonLd = breadcrumbs([['Terms of Use', '/terms']])
+pages['/privacy'].jsonLd = breadcrumbs([['Privacy Policy', '/privacy']])
+pages['/security'].jsonLd = breadcrumbs([['Security & Privacy', '/security']])
 
 export const metaFor = (path: string): PageMeta => pages[path.replace(/\/+$/, '') || '/'] ?? pages['/']

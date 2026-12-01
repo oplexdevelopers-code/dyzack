@@ -409,5 +409,5 @@ export function productLegal(id: string, doc: string) {
     security: `How ${a.name} protects your data — where it lives, how it is encrypted, who can access it and the safeguards built into the product.`,
   }[d]
   const sections = { privacy, terms, security }[d](a, p)
-  return { app: a, doc: d, title: `${a.name} ${TITLES[d]}`, eyebrow: d === 'security' ? 'Security' : 'Legal', intro, sections }
+  return { app: a, doc: d, label: TITLES[d], title: `${a.name} ${TITLES[d]}`, eyebrow: d === 'security' ? 'Security' : 'Legal', intro, sections }
 }

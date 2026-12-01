@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { Fragment, useEffect } from 'react'
+import { Link } from 'react-router'
 import Reveal from '@/components/Reveal'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
@@ -11,13 +12,20 @@ export default function LegalPage({
   intro,
   sections,
   eyebrow = 'Legal',
+  crumbs,
+  crumbLabel,
 }: {
   title: string
   updated: string
   intro: string
   sections: LegalSection[]
   eyebrow?: string
+  /** Parent pages, e.g. [{ label: 'DxHR', to: '/apps/dxhr' }]. Home and the current page are added. */
+  crumbs?: { label: string; to: string }[]
+  /** Short name for the current page in the trail (defaults to title). */
+  crumbLabel?: string
 }) {
+  const trail = [{ label: 'Home', to: '/' }, ...(crumbs ?? [])]
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [title])
@@ -28,6 +36,17 @@ export default function LegalPage({
       <section className="pt-40 pb-12">
         <div className="max-w-3xl mx-auto px-6">
           <Reveal>
+            <nav aria-label="Breadcrumb" className="mb-8">
+              <ol className="flex flex-wrap items-center gap-2 text-sm text-white/40">
+                {trail.map((c) => (
+                  <Fragment key={c.to}>
+                    <li><Link to={c.to} className="hover:text-white transition-colors">{c.label}</Link></li>
+                    <li aria-hidden="true">›</li>
+                  </Fragment>
+                ))}
+                <li aria-current="page" className="text-white/70">{crumbLabel ?? title}</li>
+              </ol>
+            </nav>
             <p className="text-[#0A84FF] text-sm font-semibold tracking-[0.3em] uppercase">{eyebrow}</p>
             <h1 className="text-white text-4xl md:text-6xl font-semibold tracking-tighter mt-5">{title}</h1>
             <p className="text-white/35 text-sm mt-4">Last updated: {updated}</p>
