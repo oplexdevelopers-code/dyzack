@@ -10,7 +10,7 @@ import safe from '@/assets/icons/safe.webp'
 
 // Icons bundled via Vite imports — resolved relative to the JS bundle, so they
 // load correctly regardless of base path or hosting subfolder.
-export const iconSrc: Record<IconName, string> = {
+const iconSrc: Record<IconName, string> = {
   flow, people, pulse, trust, hello, space, clarity, safe,
 }
 

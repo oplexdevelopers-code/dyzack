@@ -30,11 +30,8 @@ export function CurrencyProvider({ children }: { children: ReactNode }) {
   )
 }
 
+// ponytail: hook lives beside its provider; only costs a full reload on HMR of this file
+// eslint-disable-next-line react-refresh/only-export-components
 export function useCurrency() {
   return useContext(Ctx)
-}
-
-/** Render the price for the active currency. `price` is the USD string; `gbp` optional override. */
-export function priceFor(usd: string, gbp: string | undefined, currency: Currency): string {
-  return currency === 'GBP' && gbp ? gbp : usd
 }
