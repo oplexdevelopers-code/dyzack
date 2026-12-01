@@ -30,7 +30,8 @@ function seoPrerender(): Plugin {
           .replace(/(<meta name="twitter:title" content=")[^"]*/, `$1${t}`)
           .replace(/(<meta name="twitter:description"\s+content=")[^"]*/, `$1${d}`)
           .replace(/(<script type="application\/ld\+json" id="page-ld">)[^<]*/, `$1${m.jsonLd ? JSON.stringify(m.jsonLd).replace(/</g, '\\u003c') : '{}'}`)
-        const out = path.join(dist, route, 'index.html')
+        // /about -> about.html (nginx: try_files $uri $uri.html ...) so there's no /about/ slash redirect
+        const out = path.join(dist, route === '/' ? 'index.html' : `${route}.html`)
         fs.mkdirSync(path.dirname(out), { recursive: true })
         fs.writeFileSync(out, html)
       }
