@@ -29,8 +29,6 @@ const values = [
 export default function AboutPage() {
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = 'About — Dyzack'
-    return () => { document.title = 'Dyzack' }
   }, [])
 
   return (

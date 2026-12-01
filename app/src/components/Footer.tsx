@@ -41,7 +41,7 @@ export default function Footer() {
               <Link to="/terms" className="text-white/45 hover:text-white text-sm transition-colors">Terms of Use</Link>
               <Link to="/privacy" className="text-white/45 hover:text-white text-sm transition-colors">Privacy Policy</Link>
               <Link to="/security" className="text-white/45 hover:text-white text-sm transition-colors">Security & Privacy</Link>
-              <Link to="/apps/safe" className="text-white/45 hover:text-white text-sm transition-colors">DxKey</Link>
+              <Link to="/apps/dxkey" className="text-white/45 hover:text-white text-sm transition-colors">DxKey</Link>
               <Link to="/voice" className="text-white/45 hover:text-white text-sm transition-colors">DxVoice</Link>
               <Link to="/#suite" className="text-white/45 hover:text-white text-sm transition-colors">Dyzack Suite</Link>
             </div>

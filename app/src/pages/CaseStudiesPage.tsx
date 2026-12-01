@@ -41,8 +41,6 @@ const studies = [
 export default function CaseStudiesPage() {
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = 'Case Studies — Dyzack'
-    return () => { document.title = 'Dyzack' }
   }, [])
 
   return (

@@ -147,7 +147,7 @@ function DyzackOneProduct() {
                   filter: 'blur(18px)',
                 }}
               />
-              <Link to="/apps/safe" aria-label="Discover DxKey" className="relative block transition-transform duration-300 hover:scale-[1.04]">
+              <Link to="/apps/dxkey" aria-label="Discover DxKey" className="relative block transition-transform duration-300 hover:scale-[1.04]">
                 <img
                   src="/icons/safe.webp"
                   alt="DxKey"
@@ -257,7 +257,7 @@ function DyzackOneProduct() {
         <Reveal className="mt-14 md:mt-16 flex flex-col items-center gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
             <Link
-              to="/apps/safe"
+              to="/apps/dxkey"
               className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
               style={{ background: 'linear-gradient(135deg,#168BFF,#174FC4)', boxShadow: '0 12px 32px rgba(22,139,255,0.35)' }}
             >
@@ -379,7 +379,7 @@ function DyzackVoice() {
         <Reveal className="mt-12 flex flex-col items-center gap-4">
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
             <Link
-              to="/apps/hello"
+              to="/apps/dxvoice"
               className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
               style={{ background: 'linear-gradient(135deg,#174FC4,#092662)', boxShadow: '0 12px 32px rgba(23,79,196,0.35)' }}
             >
@@ -400,8 +400,8 @@ function DyzackVoice() {
 }
 
 function TheEight() {
-  const mainIds = ['flow', 'people', 'pulse', 'clarity', 'safe', 'hello']
-  const lowerIds = ['trust', 'space']
+  const mainIds = ['dxlink', 'dxhr', 'dxtime', 'dxfinance', 'dxkey', 'dxvoice']
+  const lowerIds = ['dxdocs', 'dxprop']
   const main = mainIds.map((id) => apps.find((a) => a.id === id)!)
   const lower = lowerIds.map((id) => apps.find((a) => a.id === id)!)
   return (
@@ -478,7 +478,7 @@ function TheEight() {
 }
 
 function InDepthSpotlight() {
-  const spotlight = apps.find((a) => a.id === 'clarity')!
+  const spotlight = apps.find((a) => a.id === 'dxfinance')!
   const [c1, c2] = spotlight.colors
   return (
     <div
@@ -531,7 +531,7 @@ function InDepthSpotlight() {
               style={{ boxShadow: `0 30px 70px rgba(0,0,0,0.5), 0 0 0 1px ${c2}2e, 0 0 50px ${c1}1e` }}
             >
               <img
-                src={`/evidence/${spotlight.id}.png`}
+                src={`/evidence/${spotlight.icon}.png`}
                 alt={`${spotlight.name} in action`}
                 loading="lazy"
                 className="w-full block"
@@ -558,16 +558,16 @@ function BigQuote({ children, sub }: { children: React.ReactNode; sub?: string }
 }
 
 const FEED = [
-  { time: '8:47', text: 'Your insurance renewal arrived overnight. It’s £165 more than last year — DxKey has already drafted the comparison.', app: 'safe' },
-  { time: '9:04', text: 'Amara clocks in. Payroll already knows.', app: 'pulse' },
-  { time: '9:31', text: 'A tenant reports a leak in Flat 4. DxVoice took the call, assigned it, scheduled it — and the tenant’s been told.', app: 'hello' },
-  { time: '10:12', text: 'Your VAT return is drafted. You just approve it.', app: 'clarity' },
-  { time: '11:05', text: 'Contracts signed. Filed. Compliant — without you touching a thing.', app: 'trust' },
-  { time: '13:40', text: 'Three new starters onboarded. Records, leave and kit — done.', app: 'people' },
-  { time: '15:22', text: 'Rent’s in across the portfolio. Reconciled before you looked.', app: 'safe' },
-  { time: '16:20', text: 'A supplier changed their bank details. DxKey flagged it — nothing will be paid until you confirm.', app: 'safe' },
-  { time: '16:47', text: 'A tenant called about a leak. DxVoice answered, logged it, booked the plumber for the morning.', app: 'hello' },
-  { time: '17:58', text: 'The whole company, one conversation. Nothing lost in email.', app: 'flow' },
+  { time: '8:47', text: 'Your insurance renewal arrived overnight. It’s £165 more than last year — DxKey has already drafted the comparison.', app: 'dxkey' },
+  { time: '9:04', text: 'Amara clocks in. Payroll already knows.', app: 'dxtime' },
+  { time: '9:31', text: 'A tenant reports a leak in Flat 4. DxVoice took the call, assigned it, scheduled it — and the tenant’s been told.', app: 'dxvoice' },
+  { time: '10:12', text: 'Your VAT return is drafted. You just approve it.', app: 'dxfinance' },
+  { time: '11:05', text: 'Contracts signed. Filed. Compliant — without you touching a thing.', app: 'dxdocs' },
+  { time: '13:40', text: 'Three new starters onboarded. Records, leave and kit — done.', app: 'dxhr' },
+  { time: '15:22', text: 'Rent’s in across the portfolio. Reconciled before you looked.', app: 'dxkey' },
+  { time: '16:20', text: 'A supplier changed their bank details. DxKey flagged it — nothing will be paid until you confirm.', app: 'dxkey' },
+  { time: '16:47', text: 'A tenant called about a leak. DxVoice answered, logged it, booked the plumber for the morning.', app: 'dxvoice' },
+  { time: '17:58', text: 'The whole company, one conversation. Nothing lost in email.', app: 'dxlink' },
 ] as const
 
 function Ecosystem() {
@@ -1094,7 +1094,7 @@ function Closing() {
       </BigQuote>
       <Reveal className="text-center">
         <Link
-          to="/apps/people"
+          to="/apps/dxhr"
           className="inline-flex items-center gap-2 text-[#0A84FF] hover:underline text-lg font-medium"
         >
           Begin with DxHR <ArrowRight size={18} />

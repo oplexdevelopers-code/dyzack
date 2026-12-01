@@ -44,7 +44,7 @@ function Hero({ app }: { app: DxAppT }) {
         transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         className="relative"
       >
-        <DeviceShot icon={app.icon} colors={app.colors} size={230} float glow={app.id === 'trust' ? 0.32 : 0.5} />
+        <DeviceShot icon={app.icon} colors={app.colors} size={230} float glow={app.id === 'dxdocs' ? 0.32 : 0.5} />
       </motion.div>
 
       <div className="relative text-center px-6 mt-6 max-w-4xl">
@@ -88,7 +88,7 @@ function Hero({ app }: { app: DxAppT }) {
         </motion.div>
 
         {/* Marvin lock-up — DxKey only */}
-        {app.id === 'safe' && (
+        {app.id === 'dxkey' && (
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
@@ -150,7 +150,7 @@ function Evidence({ app }: { app: DxAppT }) {
               style={{ boxShadow: `0 40px 90px rgba(0,0,0,0.6), 0 0 0 1px ${c2}33, 0 0 60px ${c1}22` }}
             >
               <img
-                src={`/evidence/${app.id}.png`}
+                src={`/evidence/${app.icon}.png`}
                 alt={`${app.name} in action`}
                 loading="lazy"
                 className="w-full block"
@@ -585,7 +585,7 @@ function Pricing({ app }: { app: DxAppT }) {
         <Reveal className="max-w-2xl mx-auto mb-12">
           <div className="rounded-2xl px-6 py-4 text-center bg-black/[0.04]" style={{ boxShadow: 'inset 0 0 0 1px rgba(0,0,0,0.08)' }}>
             <p className="text-[#1d1d1f] text-sm font-semibold">
-              {app.launchTitle ?? (app.id === 'safe' ? 'Fair, flexible and transparent.' : 'Launch offer.')}
+              {app.launchTitle ?? (app.id === 'dxkey' ? 'Fair, flexible and transparent.' : 'Launch offer.')}
             </p>
             <p className="text-[#6e6e73] text-sm mt-1">
               {app.launchOffer ?? 'Subscribe annually and your first year is 30% less — with complimentary implementation and priority scheduling. Available for a limited period.'}
@@ -760,7 +760,7 @@ function Pricing({ app }: { app: DxAppT }) {
             </div>
           </Reveal>
         )}
-        {app.id !== 'safe' && (
+        {app.id !== 'dxkey' && (
         <Reveal delay={0.2} className="text-center mt-10">
           <p className="text-[#6e6e73] text-sm">
             Or run the whole company on{' '}
@@ -900,8 +900,6 @@ export default function AppPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    if (app) document.title = `${app.name} — Dyzack`
-    return () => { document.title = 'Dyzack' }
   }, [appId, app])
 
   if (!app) return <Navigate to="/" replace />
@@ -912,7 +910,7 @@ export default function AppPage() {
       <Hero app={app} />
       <Evidence app={app} />
       <AskMarvin app={app} />
-      {app.id === 'trust' && <CreateWithMarvin app={app} />}
+      {app.id === 'dxdocs' && <CreateWithMarvin app={app} />}
       <WhatYouGet app={app} />
       <Features app={app} />
       <AskAct app={app} />
@@ -924,7 +922,7 @@ export default function AppPage() {
       <Pricing app={app} />
       <SupportSection app={app} />
       <AppQuote app={app} />
-      {app.id === 'safe' && (
+      {app.id === 'dxkey' && (
         <section className="bg-black pb-24 -mt-10">
           <Reveal className="text-center px-6">
             <p className="text-white/50 text-lg md:text-xl font-medium tracking-tight">

@@ -344,7 +344,7 @@ function VoiceCTA() {
             Start DxVoice <ArrowRight size={16} />
           </Link>
           <Link
-            to="/apps/hello"
+            to="/apps/dxvoice"
             className="text-white/70 hover:text-white font-medium rounded-full px-9 py-4 text-sm border border-white/20 hover:border-white/40 transition-all inline-flex items-center gap-2"
           >
             Explore the product <ChevronRight size={16} />
@@ -359,8 +359,6 @@ function VoiceCTA() {
 export default function VoicePage() {
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = 'DxVoice — Every call answered'
-    return () => { document.title = 'Dyzack' }
   }, [])
 
   return (

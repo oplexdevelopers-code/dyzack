@@ -385,7 +385,7 @@ export default function CommandCentre({ app }: { app: DxApp }) {
         </motion.div>
 
         <p className="text-center text-white/40 text-sm mt-8">
-          {app.id === 'safe'
+          {app.id === 'dxkey'
             ? 'Life, family and business — one intelligent assistant. Every product speaks the same language — yours.'
             : 'One command centre per app. All eight speak the same language — yours.'}
         </p>

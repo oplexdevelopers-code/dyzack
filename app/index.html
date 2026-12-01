@@ -1,21 +1,63 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Dyzack — one ecosystem for your people, time, documents, property, finance and communication. Eight complete apps: DxLink, DxHR, DxTime, DxFinance, DxDocSuite, DxProp, DxKey and DxVoice. Everything connected. Everything simpler. Everything under control." />
-    <meta name="keywords" content="business software, business applications, HR software, time tracking, property management, maintenance software, finance software, invoicing, team communication, document compliance, cybersecurity, website design, customer portal" />
-    <meta name="theme-color" content="#000000" />
-    <link rel="icon" type="image/png" href="/dx-tile.png" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Dyzack — Eight apps. One soul." />
-    <meta property="og:description" content="One ecosystem for your people, time, documents, property, finance and communication — eight complete apps, everything connected, everything under control." />
-    <meta property="og:image" content="/nav-logo.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <title>Dyzack — Eight apps. One soul.</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<html lang="en-GB">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dyzack — Eight apps. One soul. Business software, connected.</title>
+  <meta name="description"
+    content="One ecosystem for your people, time, documents, property, finance and communication. Eight connected apps: DxLink, DxHR, DxTime, DxFinance, DxDocs, DxProp, DxKey and DxVoice." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://dyzack.com/" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" type="image/png" href="/dx-tile.png" />
+  <link rel="apple-touch-icon" href="/dx-tile.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Dyzack" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://dyzack.com/" />
+  <meta property="og:title" content="Dyzack — Eight apps. One soul. Business software, connected." />
+  <meta property="og:description"
+    content="One ecosystem for your people, time, documents, property, finance and communication. Eight connected apps: DxLink, DxHR, DxTime, DxFinance, DxDocs, DxProp, DxKey and DxVoice." />
+  <meta property="og:image" content="https://dyzack.com/dx-tile.png" />
+  <meta property="og:image:width" content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt" content="Dyzack" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Dyzack — Eight apps. One soul. Business software, connected." />
+  <meta name="twitter:description"
+    content="One ecosystem for your people, time, documents, property, finance and communication. Eight connected apps: DxLink, DxHR, DxTime, DxFinance, DxDocs, DxProp, DxKey and DxVoice." />
+  <meta name="twitter:image" content="https://dyzack.com/dx-tile.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://dyzack.com/#org",
+        "name": "Dyzack",
+        "url": "https://dyzack.com/",
+        "logo": "https://dyzack.com/dx-tile.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dyzack.com/#website",
+        "name": "Dyzack",
+        "url": "https://dyzack.com/",
+        "publisher": { "@id": "https://dyzack.com/#org" }
+      }
+    ]
+  }
+  </script>
+  <!-- per-page structured data, filled by src/components/Seo.tsx and the build prerender -->
+  <script type="application/ld+json" id="page-ld">{}</script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

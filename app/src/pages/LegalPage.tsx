@@ -23,8 +23,6 @@ export default function LegalPage({
 }) {
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = `${title} — Dyzack`
-    return () => { document.title = 'Dyzack' }
   }, [title])
 
   return (

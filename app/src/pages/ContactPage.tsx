@@ -13,8 +13,6 @@ export default function ContactPage() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    document.title = 'Contact — Dyzack'
-    return () => { document.title = 'Dyzack' }
   }, [])
 
   const send = (e: React.FormEvent) => {
