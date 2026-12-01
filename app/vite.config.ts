@@ -23,6 +23,7 @@ function seoPrerender(): Plugin {
         const html = base
           .replace(/<title>[^<]*<\/title>/, `<title>${t}</title>`)
           .replace(/(<meta name="description"\s+content=")[^"]*/, `$1${d}`)
+          .replace(/(<meta name="keywords"\s+content=")[^"]*/, `$1${esc(m.keywords)}`)
           .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
           .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
           .replace(/(<meta property="og:title" content=")[^"]*/, `$1${t}`)

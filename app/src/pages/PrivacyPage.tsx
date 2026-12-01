@@ -23,13 +23,13 @@ export default function PrivacyPage() {
         {
           heading: 'Cookies and local storage',
           body: [
-            'This site stores a small preference in your browser — for example, remembering that you have already seen the introduction film — using your browser’s own storage. It never leaves your device and contains no personal information.',
+            'This site stores a small preference in your browser — your chosen currency — using your browser’s own storage. It never leaves your device and contains no personal information.',
           ],
         },
         {
           heading: 'Product data',
           body: [
-            'Data processed inside the Dyzack applications is governed by the subscription agreement and a separate product privacy notice provided to customers. In short: your business data belongs to you, is processed only to provide the service, and is exportable at any time.',
+            'Data processed inside the Dyzack applications is governed by the subscription agreement and each product’s own Privacy Notice — for example /apps/dxhr/privacy — linked at the foot of every product page. In short: your business data belongs to you, is processed only to provide the service, and is exportable at any time.',
           ],
         },
         {

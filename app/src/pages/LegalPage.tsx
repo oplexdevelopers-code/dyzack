@@ -3,10 +3,7 @@ import Reveal from '@/components/Reveal'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 
-export interface LegalSection {
-  heading: string
-  body: string[]
-}
+import type { LegalSection } from '@/data/legal'
 
 export default function LegalPage({
   title,

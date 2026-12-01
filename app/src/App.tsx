@@ -11,6 +11,7 @@ const CaseStudiesPage = lazy(() => import('./pages/CaseStudiesPage'))
 const TermsPage = lazy(() => import('./pages/TermsPage'))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
 const TrustPage = lazy(() => import('./pages/TrustPage'))
+const ProductLegalPage = lazy(() => import('./pages/ProductLegalPage'))
 import { CurrencyProvider } from './components/Currency'
 import Seo from './components/Seo'
 
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/one" element={<Navigate to="/apps/dxkey" replace />} />
         <Route path="/voice" element={<VoicePage />} />
         <Route path="/apps/:appId" element={<AppPage />} />
+        <Route path="/apps/:appId/:doc" element={<ProductLegalPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/case-studies" element={<CaseStudiesPage />} />

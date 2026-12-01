@@ -15,6 +15,7 @@ export default function Seo() {
     const url = SITE + (pathname === '/' ? '/' : pathname.replace(/\/+$/, ''))
     document.title = m.title
     set('meta[name="description"]', 'content', m.description)
+    set('meta[name="keywords"]', 'content', m.keywords)
     set('link[rel="canonical"]', 'href', url)
     set('meta[property="og:url"]', 'content', url)
     set('meta[property="og:title"]', 'content', m.title)
