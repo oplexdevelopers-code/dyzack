@@ -5,6 +5,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
+import ProductLegalLinks from '@/components/ProductLegalLinks'
 
 const C1 = '#174FC4'
 const C2 = '#051641'
@@ -351,6 +352,9 @@ function VoiceCTA() {
           </Link>
         </div>
         <p className="text-white/35 text-sm mt-8">Tailored to your business — quoted within one working day.</p>
+        <div className="mt-4">
+          <ProductLegalLinks id="dxvoice" name="DxVoice" dark />
+        </div>
       </Reveal>
     </section>
   )

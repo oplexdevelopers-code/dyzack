@@ -10,6 +10,7 @@ import Reveal from '@/components/Reveal'
 import DeviceShot from '@/components/DeviceShot'
 import CommandCentre from '@/components/CommandCentre'
 import SupportSection from '@/components/Support'
+import ProductLegalLinks from '@/components/ProductLegalLinks'
 import { useCurrency } from '@/components/Currency'
 
 type DxAppT = (typeof apps)[number]
@@ -768,6 +769,9 @@ function Pricing({ app }: { app: DxAppT }) {
           </p>
         </Reveal>
         )}
+        <Reveal delay={0.2} className="text-center mt-6">
+          <ProductLegalLinks id={app.id} name={app.name} />
+        </Reveal>
       </div>
     </section>
   )
