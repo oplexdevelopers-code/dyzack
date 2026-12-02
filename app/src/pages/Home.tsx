@@ -87,14 +87,15 @@ function Hero() {
         style={{ y: yIcons }}
         className="relative z-10 mt-8 md:mt-10 w-full max-w-5xl px-6"
       >
-        <div className="grid grid-cols-4 md:grid-cols-8 gap-x-3 gap-y-10 md:gap-x-4">
+        <div className="grid grid-cols-4 md:grid-cols-8 gap-x-4 gap-y-10">
           {apps.map((a, i) => (
             <Link key={a.id} to={`/apps/${a.id}`} className="group flex flex-col items-center">
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.9 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="transition-transform duration-500 group-hover:-translate-y-3 group-hover:scale-[1.05]"
+                // ponytail: zoom shrinks the layout box too (scale wouldn't), so 4 cols fit on phones
+                className="max-sm:[zoom:0.7] transition-transform duration-500 group-hover:-translate-y-3 group-hover:scale-[1.05]"
               >
                 <DeviceShot icon={a.icon} colors={a.colors} size={92} delay={i * 0.08} />
               </motion.div>
