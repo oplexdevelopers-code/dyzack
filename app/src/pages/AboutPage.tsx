@@ -51,7 +51,7 @@ export default function AboutPage() {
               <br />
               <span
                 className="bg-clip-text text-transparent"
-                style={{ backgroundImage: 'linear-gradient(90deg,#168BFF,#21C8A5,#FF7A21)' }}
+                style={{ backgroundImage: 'linear-gradient(90deg,#5D47ED,#17C964,#10C2CE)' }}
               >
                 We built one instinct.
               </span>

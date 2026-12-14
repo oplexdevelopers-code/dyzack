@@ -7,8 +7,8 @@ import Footer from '@/components/Footer'
 import Reveal from '@/components/Reveal'
 import ProductLegalLinks from '@/components/ProductLegalLinks'
 
-const C1 = '#174FC4'
-const C2 = '#051641'
+const C1 = '#4330E6'
+const C2 = '#1C1275'
 
 const EXCHANGES = [
   { caller: 'Can I move my appointment to Friday?', voice: 'Of course. Let me check the available times.' },

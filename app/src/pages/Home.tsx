@@ -1,5 +1,6 @@
 import { Link } from 'react-router'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
+import { useState } from 'react'
 import { ArrowRight, AudioWaveform, ChevronRight, Clock, MessageSquare, UserRound } from 'lucide-react'
 import { apps, bundle } from '@/data/apps'
 import DeviceShot from '@/components/DeviceShot'
@@ -16,12 +17,12 @@ function Hero() {
 
   return (
     <section className="relative bg-black min-h-screen flex flex-col items-center justify-center overflow-hidden pt-14">
-      {/* ambient halo behind ensemble */}
+      {/* ambient halo behind ensemble — kept faint, no neon wash */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 70% 50% at 50% 62%, rgba(10,132,255,0.14) 0%, rgba(125,42,232,0.10) 40%, transparent 75%)',
+            'radial-gradient(ellipse 70% 50% at 50% 62%, rgba(10,132,255,0.06) 0%, rgba(125,42,232,0.04) 40%, transparent 75%)',
         }}
       />
       <motion.div style={{ opacity }} className="relative z-10 text-center px-6">
@@ -43,7 +44,7 @@ function Hero() {
           <br />
           <span
             className="bg-clip-text text-transparent"
-            style={{ backgroundImage: 'linear-gradient(90deg,#168BFF,#174FC4,#21C8A5,#FF7A21)' }}
+            style={{ backgroundImage: 'linear-gradient(90deg,#0B83FF,#5D47ED,#17C964,#10C2CE)' }}
           >
             One soul.
           </span>
@@ -87,19 +88,24 @@ function Hero() {
         style={{ y: yIcons }}
         className="relative z-10 mt-8 md:mt-10 w-full max-w-5xl px-6"
       >
-        <div className="grid grid-cols-4 md:grid-cols-8 gap-x-4 gap-y-10">
+        <div className="grid grid-cols-4 md:grid-cols-8 gap-x-8 gap-y-12 md:gap-x-6">
           {apps.map((a, i) => (
-            <Link key={a.id} to={`/apps/${a.id}`} className="group flex flex-col items-center">
+            <Link
+              key={a.id}
+              to={`/apps/${a.id}`}
+              aria-label={`${a.name} — explore`}
+              className="group flex flex-col items-center outline-none"
+            >
               <motion.div
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1, delay: 0.9 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 // ponytail: zoom shrinks the layout box too (scale wouldn't), so 4 cols fit on phones
-                className="max-sm:[zoom:0.7] transition-transform duration-500 group-hover:-translate-y-3 group-hover:scale-[1.05]"
+                className="max-sm:[zoom:0.7] transition-transform duration-500 group-hover:-translate-y-3 group-hover:scale-[1.05] group-focus-visible:-translate-y-3 group-focus-visible:scale-[1.05]"
               >
-                <DeviceShot icon={a.icon} colors={a.colors} size={92} delay={i * 0.08} />
+                <DeviceShot icon={a.icon} colors={a.colors} size={78} delay={i * 0.08} />
               </motion.div>
-              <p className="text-center text-white/80 group-hover:text-white text-sm font-medium mt-2 transition-colors duration-300 tracking-tight">
+              <p className="text-center text-white/80 group-hover:text-white group-focus-visible:text-white text-sm font-medium mt-2 transition-colors duration-300 tracking-tight">
                 {a.name}
               </p>
               <p className="text-center text-white/35 text-[11px] mt-1 leading-tight max-w-[110px]">
@@ -210,7 +216,7 @@ function DyzackOneProduct() {
             <p className="mt-9 text-lg md:text-xl font-medium max-w-xl leading-snug">
               <span className="text-[#64D2FF]">One place for life.</span>
               <br />
-              <span className="bg-gradient-to-r from-[#168BFF] to-[#174FC4] bg-clip-text text-transparent">One place for business.</span>
+              <span className="bg-gradient-to-r from-[#5D47ED] to-[#4330E6] bg-clip-text text-transparent">One place for business.</span>
               <br />
               <span className="text-white">One intelligent assistant.</span>
             </p>
@@ -234,7 +240,7 @@ function DyzackOneProduct() {
             </Reveal>
           ))}
           <Reveal delay={0.36}>
-            <div className="rounded-3xl p-6 h-full flex flex-col justify-center items-start bg-gradient-to-br from-[#168BFF]/25 to-[#174FC4]/20" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)' }}>
+            <div className="rounded-3xl p-6 h-full flex flex-col justify-center items-start bg-gradient-to-br from-[#5D47ED]/25 to-[#4330E6]/20" style={{ boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.12)' }}>
               <p className="text-white font-semibold text-lg tracking-tight">Not “AI-powered.”<br />Just handled.</p>
               <Link to="/contact" className="text-[#64D2FF] hover:underline text-sm font-medium mt-4 inline-flex items-center gap-1">
                 See it on your own documents <ChevronRight size={15} />
@@ -248,7 +254,7 @@ function DyzackOneProduct() {
           <p className="text-white text-4xl md:text-6xl font-semibold tracking-tighter leading-[1.04]">
             Your life doesn’t just get stored.
             <br />
-            <span className="bg-gradient-to-r from-[#087BFF] to-[#174FC4] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#0B83FF] to-[#4330E6] bg-clip-text text-transparent">
               It gets understood.
             </span>
           </p>
@@ -260,7 +266,7 @@ function DyzackOneProduct() {
             <Link
               to="/apps/dxkey"
               className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
-              style={{ background: 'linear-gradient(135deg,#168BFF,#174FC4)', boxShadow: '0 12px 32px rgba(22,139,255,0.35)' }}
+              style={{ background: 'linear-gradient(135deg,#5D47ED,#4330E6)', boxShadow: '0 12px 32px rgba(93,71,237,0.35)' }}
             >
               Explore DxKey in depth <ChevronRight size={15} />
             </Link>
@@ -318,11 +324,11 @@ function DyzackVoice() {
           </Reveal>
 
           <Reveal className="lg:order-1">
-            <p className="text-[#174FC4] text-sm font-semibold tracking-[0.3em] uppercase">Start here · DxVoice — one of the eight</p>
+            <p className="text-[#4330E6] text-sm font-semibold tracking-[0.3em] uppercase">Start here · DxVoice — one of the eight</p>
             <h2 className="text-[#1d1d1f] text-5xl md:text-7xl font-semibold tracking-tighter mt-4 leading-[0.98]">
               Every call answered.
               <br />
-              <span className="bg-gradient-to-r from-[#174FC4] to-[#092662] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#4330E6] to-[#1C1275] bg-clip-text text-transparent">
                 Every message captured.
               </span>
             </h2>
@@ -334,14 +340,14 @@ function DyzackVoice() {
             <div className="flex flex-wrap gap-2 mt-8 max-w-xl">
               {abilities.map((a) => (
                 <span key={a.label} className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-[#1d1d1f] shadow-[0_2px_10px_rgba(0,0,0,0.05)]">
-                  {a.icon && <a.icon size={14} className="text-[#174FC4]" />}
+                  {a.icon && <a.icon size={14} className="text-[#4330E6]" />}
                   {a.label}
                 </span>
               ))}
             </div>
             <Link
               to="/voice"
-              className="inline-flex items-center gap-1.5 mt-8 text-[#174FC4] hover:text-[#0F3A96] font-semibold text-[15px] transition-colors"
+              className="inline-flex items-center gap-1.5 mt-8 text-[#4330E6] hover:text-[#2A1C86] font-semibold text-[15px] transition-colors"
             >
               Discover DxVoice <ArrowRight size={16} />
             </Link>
@@ -360,7 +366,7 @@ function DyzackVoice() {
                   <div className="self-start rounded-2xl rounded-tl-md bg-[#e9e9eb] px-4 py-2.5">
                     <p className="text-[#1d1d1f] text-[14px] leading-snug">“{ex.caller}”</p>
                   </div>
-                  <div className="self-end rounded-2xl rounded-tr-md px-4 py-2.5" style={{ background: 'linear-gradient(135deg,#174FC4,#092662)' }}>
+                  <div className="self-end rounded-2xl rounded-tr-md px-4 py-2.5" style={{ background: 'linear-gradient(135deg,#4330E6,#1C1275)' }}>
                     <p className="text-white text-[14px] leading-snug">“{ex.voice}”</p>
                   </div>
                 </div>
@@ -372,7 +378,7 @@ function DyzackVoice() {
         <Reveal className="text-center mt-14">
           <p className="text-[#1d1d1f] text-3xl md:text-4xl font-semibold tracking-tighter">
             No “press 1.” No endless menus.{' '}
-            <span className="bg-gradient-to-r from-[#174FC4] to-[#092662] bg-clip-text text-transparent">Just a conversation.</span>
+            <span className="bg-gradient-to-r from-[#4330E6] to-[#1C1275] bg-clip-text text-transparent">Just a conversation.</span>
           </p>
         </Reveal>
 
@@ -382,7 +388,7 @@ function DyzackVoice() {
             <Link
               to="/apps/dxvoice"
               className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
-              style={{ background: 'linear-gradient(135deg,#174FC4,#092662)', boxShadow: '0 12px 32px rgba(23,79,196,0.35)' }}
+              style={{ background: 'linear-gradient(135deg,#4330E6,#1C1275)', boxShadow: '0 12px 32px rgba(67,48,230,0.35)' }}
             >
               Explore DxVoice in depth <ChevronRight size={15} />
             </Link>
@@ -407,14 +413,14 @@ function TheEight() {
   const lower = lowerIds.map((id) => apps.find((a) => a.id === id)!)
   return (
     <section id="apps" className="relative bg-[#060608] py-28 md:py-36 overflow-hidden">
-      {/* ambient glow field so the glass icons sit in light, not on a flat void */}
+      {/* ambient glow field — a whisper of light so the icons sit off flat black, nothing more */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56,120,255,0.10) 0%, transparent 60%),' +
-            'radial-gradient(ellipse 60% 45% at 15% 90%, rgba(120,80,255,0.08) 0%, transparent 65%),' +
-            'radial-gradient(ellipse 60% 45% at 85% 90%, rgba(255,120,60,0.07) 0%, transparent 65%)',
+            'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(56,120,255,0.04) 0%, transparent 60%),' +
+            'radial-gradient(ellipse 60% 45% at 15% 90%, rgba(120,80,255,0.03) 0%, transparent 65%),' +
+            'radial-gradient(ellipse 60% 45% at 85% 90%, rgba(255,120,60,0.025) 0%, transparent 65%)',
         }}
       />
       <div className="relative max-w-6xl mx-auto px-6">
@@ -429,6 +435,7 @@ function TheEight() {
             Each one complete on its own. Together, the Dyzack Suite.
           </p>
         </Reveal>
+        <FilmShowcase />
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-16">
           {main.map((a, i) => (
             <Reveal key={a.id} delay={(i % 3) * 0.1}>
@@ -438,7 +445,7 @@ function TheEight() {
                 </div>
                 <h3 className="text-white text-2xl font-bold tracking-tight mt-8">{a.name}</h3>
                 <p className="text-white/75 text-[15px] leading-snug mt-1.5 max-w-[15rem] text-balance">{a.domain}</p>
-                <span className="text-[#087BFF] text-sm mt-4 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                <span className="text-[#0B83FF] text-sm mt-4 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                   Explore <ChevronRight size={15} />
                 </span>
               </Link>
@@ -460,7 +467,7 @@ function TheEight() {
                   </div>
                   <h3 className="text-white text-xl font-bold tracking-tight mt-6">{a.name}</h3>
                   <p className="text-white/75 text-sm leading-snug mt-1.5 max-w-[14rem] text-balance">{a.domain}</p>
-                  <span className="text-[#087BFF] text-sm mt-3 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[#0B83FF] text-sm mt-3 flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                     Explore <ChevronRight size={15} />
                   </span>
                 </Link>
@@ -475,6 +482,107 @@ function TheEight() {
         </Reveal>
       </div>
     </section>
+  )
+}
+
+/**
+ * FilmShowcase — one shared stage for the product films.
+ * Only the selected film is ever mounted, so eight videos can never load or
+ * play at once; ProductFilm itself handles lazy loading and off-screen pause.
+ */
+
+function FilmShowcase() {
+  const withFilms = apps
+  const [activeId, setActiveId] = useState(withFilms[0]?.id ?? '')
+  const active = withFilms.find((a) => a.id === activeId) ?? withFilms[0]
+  if (!active) return null
+  const [c1, c2] = active.colors
+
+  return (
+    <Reveal className="mb-24">
+      {/* selector — compact icon rail, the grid below stays the detailed index */}
+      <div className="flex flex-wrap items-end justify-center gap-x-5 gap-y-6 md:gap-x-8 mb-10">
+        {withFilms.map((a) => {
+          const selected = a.id === active.id
+          return (
+            <button
+              key={a.id}
+              onClick={() => setActiveId(a.id)}
+              aria-pressed={selected}
+              aria-label={`Play the ${a.name} film`}
+              className="group flex flex-col items-center gap-2.5 outline-none"
+            >
+              <span
+                className={`transition-all duration-300 ${
+                  selected ? 'scale-105 opacity-100' : 'opacity-45 hover:opacity-80 group-focus-visible:opacity-80'
+                }`}
+              >
+                <DeviceShot icon={a.icon} colors={a.colors} size={56} delay={0} />
+              </span>
+              <span
+                className={`text-[11px] font-semibold tracking-wide transition-colors duration-300 ${
+                  selected ? 'text-white' : 'text-white/35 group-hover:text-white/60'
+                }`}
+              >
+                {a.name}
+              </span>
+              <span
+                className="h-0.5 w-8 rounded-full transition-all duration-300"
+                style={{
+                  background: selected ? `linear-gradient(90deg, ${a.colors[0]}, ${a.colors[1]})` : 'transparent',
+                }}
+              />
+            </button>
+          )
+        })}
+      </div>
+
+      {/* the stage — the film's final brand frame as a still. Premium and
+          instant: no video, nothing loading, nothing to wait for. */}
+      <div className="max-w-4xl mx-auto">
+        <div className="relative aspect-video">
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={active.id}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.6, ease: 'easeInOut' }}
+            >
+              <img
+                src={`/films/${active.icon}.jpg`}
+                alt={`${active.name} end frame`}
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <div className="flex flex-col items-center text-center mt-8 min-h-[11rem]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={active.id}
+              className="flex flex-col items-center"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: 'easeInOut' }}
+            >
+              <h3 className="text-white text-2xl font-bold tracking-tight">{active.name}</h3>
+              <p className="text-white/60 text-[15px] mt-1.5 max-w-md text-balance">{active.domain}</p>
+              <p className="text-white/40 text-sm mt-3 max-w-lg text-balance leading-relaxed">{active.filmCaption}</p>
+              <Link
+                to={`/apps/${active.id}`}
+                className="mt-4 inline-flex items-center gap-1 text-sm font-semibold transition-opacity hover:opacity-80"
+                style={{ color: c1 === c2 ? '#0B83FF' : c1 }}
+              >
+                Explore {active.name} <ChevronRight size={15} />
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+    </Reveal>
   )
 }
 

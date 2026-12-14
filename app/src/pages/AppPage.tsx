@@ -11,6 +11,8 @@ import DeviceShot from '@/components/DeviceShot'
 import CommandCentre from '@/components/CommandCentre'
 import SupportSection from '@/components/Support'
 import ProductLegalLinks from '@/components/ProductLegalLinks'
+import DemoFilm from '@/components/DemoFilm'
+import Testimonial from '@/components/Testimonial'
 import { useCurrency } from '@/components/Currency'
 
 type DxAppT = (typeof apps)[number]
@@ -45,7 +47,7 @@ function Hero({ app }: { app: DxAppT }) {
         transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
         className="relative"
       >
-        <DeviceShot icon={app.icon} colors={app.colors} size={230} float glow={app.id === 'dxdocs' ? 0.32 : 0.5} />
+        <DeviceShot icon={app.icon} colors={app.colors} size={230} float={false} glow={app.id === 'dxdocs' ? 0.32 : 0.5} />
       </motion.div>
 
       <div className="relative text-center px-6 mt-6 max-w-4xl">
@@ -124,6 +126,69 @@ function Hero({ app }: { app: DxAppT }) {
             Command Centre <ChevronRight size={16} />
           </a>
         </motion.div>
+      </div>
+    </section>
+  )
+}
+
+/**
+ * Film — the ~10s silent product film, placed directly after the hero
+ * (name → proposition → film). Raw on black: no frame, glow or overlay.
+ * Tightened spacing so the film peeks above the fold on most screens,
+ * rewarding a hero-icon tap with motion the moment it lands.
+ */
+function Film({ app }: { app: DxAppT }) {
+  return (
+    <section id="film" className="bg-black pt-10 pb-20 md:pt-14 md:pb-24 border-t border-white/[0.06] overflow-hidden scroll-mt-14">
+      <Reveal className="max-w-5xl mx-auto px-6">
+        <img
+          src={`/films/${app.icon}.jpg`}
+          alt={`${app.name} brand frame`}
+          className="w-full block"
+        />
+        <p className="text-white/45 text-center text-[15px] leading-relaxed max-w-2xl mx-auto mt-8 text-balance">
+          {app.filmCaption}
+        </p>
+      </Reveal>
+    </section>
+  )
+}
+
+/**
+ * DemoFilm — the portrait "see it working" showcase, placed immediately after
+ * the hero proposition: name → proposition → demo → evidence → features.
+ */
+function DemoFilmSection({ app }: { app: DxAppT }) {
+  return (
+    <section className="bg-black pt-6 pb-20 md:pt-8 md:pb-24 overflow-hidden">
+      <Reveal className="max-w-5xl mx-auto px-6 flex flex-col items-center">
+        <p className="text-white/40 text-sm font-semibold tracking-[0.25em] uppercase text-center">
+          See what it can do
+        </p>
+        <div className="mt-8 w-full max-w-[300px] md:max-w-[340px]">
+          <DemoFilm slug={`${app.icon}-demo`} label={`${app.name} demonstration film`} className="w-full" />
+        </div>
+      </Reveal>
+    </section>
+  )
+}
+
+/** Tap-to-play customer voices — quiet cards, after the evidence, before pricing. */
+function VoiceSection({ app }: { app: DxAppT }) {
+  if (!app.voices?.length) return null
+  return (
+    <section className="bg-black py-24 md:py-28 border-t border-white/[0.06] overflow-hidden">
+      <div className="max-w-6xl mx-auto px-6">
+        <Reveal className="text-center mb-12">
+          <p className="text-white/50 text-sm font-semibold tracking-[0.25em] uppercase">In their words</p>
+          <h2 className="text-white text-4xl md:text-5xl font-semibold tracking-tighter mt-4">
+            Someone like you.
+          </h2>
+          <p className="text-white/45 text-sm mt-4">Customer stories · illustrative</p>
+        </Reveal>
+        <Reveal>
+          <Testimonial voices={app.voices} colors={app.colors} />
+        </Reveal>
       </div>
     </section>
   )
@@ -912,7 +977,10 @@ export default function AppPage() {
     <div className="bg-black antialiased">
       <Nav />
       <Hero app={app} />
+      <DemoFilmSection app={app} />
+      <Film app={app} />
       <Evidence app={app} />
+      <VoiceSection app={app} />
       <AskMarvin app={app} />
       {app.id === 'dxdocs' && <CreateWithMarvin app={app} />}
       <WhatYouGet app={app} />

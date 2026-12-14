@@ -46,6 +46,10 @@ export interface DxApp {
   heroLine: string
   heroSub: string
   impact: string
+  /** One-line explanation shown with the product film. Films live in /public/films, keyed by `icon`. */
+  filmCaption: string
+  /** Tap-to-play customer voices — file stem under /public/films. */
+  voices?: { slug: string; quote: string; name: string; role: string }[]
   quote: string
   quoteBy: string
   features: Feature[]
@@ -85,6 +89,8 @@ export interface AddOn {
 export const apps: DxApp[] = [
   {
     id: 'dxlink',
+    voices: [{ slug: 'flow-voice', quote: 'Everyone finally sees the same conversation — nothing lives on someone’s personal phone anymore.', name: 'Mark', role: 'operations lead, family firm' }],
+    filmCaption: 'Every conversation, decision and announcement in one place — nothing buried, nobody out of the loop.',
     name: 'DxLink',
     domain: 'Communication Reimagined',
     icon: 'flow',
@@ -157,6 +163,8 @@ export const apps: DxApp[] = [
   },
   {
     id: 'dxhr',
+    voices: [{ slug: 'people-voice', quote: 'Reviews, sickness, training — I can see all of it in one place now instead of chasing paper.', name: 'Amara', role: 'practice manager' }],
+    filmCaption: 'From job offer to leaving day, every record, check and review runs itself — and evidences itself.',
     name: 'DxHR',
     domain: 'People. Performance. Possibility.',
     icon: 'people',
@@ -231,6 +239,8 @@ export const apps: DxApp[] = [
   },
   {
     id: 'dxtime',
+    voices: [{ slug: 'pulse-voice', quote: 'Clocking in from the job, rotas on my phone — I always know where I’m meant to be.', name: 'Dan', role: 'shift supervisor' }],
+    filmCaption: 'Rotas, clock-ins and cover gaps — planned, tracked and closed without a single chase.',
     name: 'DxTime',
     domain: 'Every Shift. Every Minute. Connected.',
     icon: 'pulse',
@@ -302,6 +312,8 @@ export const apps: DxApp[] = [
   },
   {
     id: 'dxfinance',
+    voices: [{ slug: 'clarity-voice', quote: 'Month-end used to be a stack of paperwork. Now I ask Marvin and the numbers are just there.', name: 'Gary', role: 'heating engineer' }],
+    filmCaption: 'Invoices, cash and forecasts that look ahead — you see the dip before it arrives.',
     name: 'DxFinance',
     domain: 'Finance. Reimagined.',
     icon: 'clarity',
@@ -388,6 +400,8 @@ export const apps: DxApp[] = [
   },
   {
     id: 'dxdocs',
+    voices: [{ slug: 'trust-voice', quote: 'When the inspector asked who’d read the new safeguarding policy, I showed her in seconds.', name: 'Priya', role: 'registered manager' }],
+    filmCaption: 'Policies written for your organisation, kept current as the rules change, proven understood.',
     name: 'DxDocs',
     domain: 'Policies. Evidence. Always current.',
     icon: 'trust',
@@ -474,6 +488,8 @@ export const apps: DxApp[] = [
   },
   {
     id: 'dxprop',
+    voices: [{ slug: 'space-voice', quote: 'Tenancies, repairs, certificates — I run the whole portfolio from my phone.', name: 'Arthur', role: 'landlord, 30+ years' }],
+    filmCaption: 'Every building, repair and certificate watched — sorted before tenants even notice.',
     name: 'DxProp',
     domain: 'Property & Maintenance. Mastered.',
     icon: 'space',
@@ -545,6 +561,8 @@ export const apps: DxApp[] = [
   },
   {
     id: 'dxkey',
+    voices: [{ slug: 'safe-voice', quote: 'Insurance, contracts, the lot — I ask Marvin and it’s just there. No more searching.', name: 'James', role: 'working parent' }],
+    filmCaption: 'The administrator that reads, files, reminds and answers — your paperwork, handled.',
     name: 'DxKey',
   domain: 'AI Administration for Life & Business',
   icon: 'safe',
@@ -665,6 +683,8 @@ export const apps: DxApp[] = [
 },
   {
     id: 'dxvoice',
+    voices: [{ slug: 'hello-voice', quote: 'It answers every call while I’m with customers. I haven’t lost a job to voicemail since.', name: 'Rosa', role: 'florist & owner' }],
+    filmCaption: 'Every call answered on the first ring, understood, and turned into action — day and night.',
     name: 'DxVoice',
     domain: 'Always available. Always ready to answer.',
     icon: 'hello',

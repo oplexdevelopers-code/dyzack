@@ -5,15 +5,15 @@ import { ChevronDown, Menu, X } from 'lucide-react'
 import { apps, families } from '@/data/apps'
 import { useCurrency } from '@/components/Currency'
 
-function CurrencyToggle() {
+function CurrencyToggle({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
   const { currency, setCurrency } = useCurrency()
   return (
-    <div className="flex items-center rounded-full border border-white/15 overflow-hidden text-[11px] font-semibold">
+    <div className={`flex items-center self-start rounded-full border border-white/15 overflow-hidden font-semibold ${size === 'lg' ? 'text-sm' : 'text-[11px]'}`}>
       {(['USD', 'GBP'] as const).map((c) => (
         <button
           key={c}
           onClick={() => setCurrency(c)}
-          className={`px-2.5 py-1 transition-colors ${
+          className={`${size === 'lg' ? 'px-5 py-2.5' : 'px-2.5 py-1'} transition-colors ${
             currency === c ? 'bg-white text-black' : 'text-white/60 hover:text-white'
           }`}
         >
@@ -120,7 +120,17 @@ export default function Nav() {
         }`}
       >
         <nav className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
-          <Link to="/" className="flex items-center">
+          <Link
+            to="/"
+            className="flex items-center"
+            onClick={(e) => {
+              // Already home? Glide back to the hero instead of a dead click.
+              if (pathname === '/') {
+                e.preventDefault()
+                window.scrollTo({ top: 0, behavior: 'smooth' })
+              }
+            }}
+          >
             <img src="/nav-logo.png" alt="Dyzack" className="h-8 w-auto" />
           </Link>
           <div className="hidden md:flex items-center gap-7">
@@ -185,6 +195,10 @@ export default function Nav() {
                 <Link to="/case-studies" className="text-lg font-medium text-white/70 hover:text-white">Case studies</Link>
                 <Link to="/about" className="text-lg font-medium text-white/70 hover:text-white">About</Link>
                 <Link to="/contact" className="text-lg font-semibold text-[#0A84FF]">Start</Link>
+              </motion.div>
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.38 }} className="flex items-center gap-3 mt-2">
+                <CurrencyToggle size="lg" />
+                <span className="text-white/35 text-xs">Prices in US dollars or pounds sterling</span>
               </motion.div>
             </div>
           </motion.div>
